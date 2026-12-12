@@ -1,6 +1,6 @@
 # Thực nghiệm DC Power Flow bằng Jacobi, Gauss–Seidel, SOR và SSOR
 
-Bộ chương trình Python này xây dựng hệ DC Power Flow từ các file case định dạng MATPOWER, lưu ma trận dưới dạng CSR, chạy bốn phương pháp lặp và xuất CSV/biểu đồ để phục vụ Chương 5 của tiểu luận.
+Bộ chương trình Python này xây dựng hệ DC Power Flow từ các file case định dạng MATPOWER, lưu ma trận dưới dạng CSR, chạy bốn phương pháp lặp và xuất kết quả dưới dạng CSV và biểu đồ.
 
 ## 1. Cấu trúc thư mục
 
@@ -80,7 +80,7 @@ Tham số mặc định:
 
 - Ngưỡng phần dư tương đối: `1e-8`.
 - Số vòng lặp tối đa: `200000`.
-- Số lần đo thời gian: `3`; báo cáo trung vị thời gian.
+- Số lần đo thời gian: `3`; lấy trung vị thời gian.
 - Khảo sát SOR/SSOR: `omega` từ `0.80` đến `1.95`, bước `0.05`.
 - Tiêu chuẩn chọn `omega`: số vòng lặp nhỏ nhất trong các giá trị khảo sát hội tụ; nếu bằng nhau, chọn thời gian đo thấp hơn.
 
@@ -126,6 +126,7 @@ Trong đó góc `Va` tính bằng radian, công suất nội bộ tính theo p.u
 - Có xét trạng thái nhánh, tỷ số tap khác 0 và góc lệch pha máy biến áp.
 - Không dùng giới hạn công suất nhánh hoặc giới hạn điện áp trong DC Power Flow tuyến tính cơ bản.
 - Nghiệm tham chiếu được tính bằng sparse direct solver (`scipy.sparse.linalg.spsolve`) chỉ để kiểm chứng độ chính xác; bốn kết quả chính là từ các phương pháp lặp.
+- DC Power Flow là mô hình tuyến tính xấp xỉ; công suất nhánh không bao gồm tổn thất công suất tác dụng.
 
 ## 8. Kiểm thử
 
@@ -135,16 +136,7 @@ python -m pytest tests
 
 Test kiểm tra bốn thuật toán trên một ma trận SPD nhỏ và kiểm tra bộ dựng mô hình DC cho IEEE 14-bus.
 
-## 9. Lưu ý khi đưa kết quả vào báo cáo
-
-1. Không điền số liệu từ ví dụ hoặc từ case khác vào bảng IEEE bus.
-2. Dùng cùng tolerance, `x0`, cấu hình máy và số lần lặp đo thời gian cho tất cả phương pháp.
-3. Báo cáo rõ SOR/SSOR dùng omega nào và omega được chọn theo tiêu chí nào.
-4. Trình bày riêng thời gian xây dựng ma trận và thời gian giải hệ nếu đo cả hai.
-5. DC Power Flow là mô hình tuyến tính xấp xỉ; công suất nhánh không bao gồm tổn thất công suất tác dụng.
-6. Các case MATPOWER là bộ dữ liệu kiểm thử chuẩn, không đại diện cho trạng thái vận hành hiện tại của một lưới điện thực tế.
-
-## 10. Nguồn dữ liệu và tài liệu kỹ thuật
+## 9. Nguồn dữ liệu và tài liệu kỹ thuật
 
 - MATPOWER repository: https://github.com/MATPOWER/matpower
 - MATPOWER `makeBdc`: https://matpower.org/documentation/ref-manual/legacy/functions/makeBdc.html
